@@ -120,6 +120,7 @@ class ImportationPressureParams(BaseModel):
     @field_validator("importation_end")
     @classmethod
     def validate_importation_end(cls, v, info):
+        """Validate that ``importation_end`` is greater than ``importation_start`` when not -1."""
         if v != -1:
             start = info.data.get("importation_start", 0)
             if v <= start:
@@ -129,6 +130,7 @@ class ImportationPressureParams(BaseModel):
     @field_validator("crude_importation_rate")
     @classmethod
     def validate_importation_rate(cls, v):
+        """Validate that all ``crude_importation_rate`` values are non-negative."""
         if isinstance(v, (int, float)):
             if v < 0:
                 raise ValueError("crude_importation_rate must be >= 0")

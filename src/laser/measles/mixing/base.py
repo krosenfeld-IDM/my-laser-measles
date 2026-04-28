@@ -50,6 +50,7 @@ class BaseMixing(ABC):
 
     @scenario.setter
     def scenario(self, scenario: pl.DataFrame) -> None:
+        """Set the scenario DataFrame and invalidate cached matrices."""
         self._scenario = scenario
 
     @property

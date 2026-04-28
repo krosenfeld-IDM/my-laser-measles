@@ -133,6 +133,12 @@ class InfectionProcess(BaseInfectionProcess):
         self.transmission(model, tick)
 
     def infect(self, model: ABMModel, idx: np.ndarray) -> None:
+        """Move agents at the given indices from susceptible to exposed.
+
+        Args:
+            model: The ABM model instance.
+            idx: Array of agent indices to infect.
+        """
         self.transmission.infect(model, idx)
 
     def plot(self, fig: Figure | None = None):

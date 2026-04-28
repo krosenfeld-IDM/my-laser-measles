@@ -38,4 +38,5 @@ class VitalDynamicsProcess(BaseVitalDynamicsProcess):
     """
 
     def calculate_capacity(self, model) -> int:
+        """Raise because biweekly models use fixed-size patch arrays."""
         raise RuntimeError("No capacity for this model")

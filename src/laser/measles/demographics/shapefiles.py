@@ -40,6 +40,7 @@ def add_dotname(
     """
 
     def make_temp_path(path: Path, append_suffix: str, suffix: str) -> Path:
+        """Build a temporary file path by appending a suffix to the stem."""
         return path.with_name(path.stem + "_" + append_suffix + suffix)
 
     # Resolve shapefile
@@ -159,6 +160,7 @@ def plot_shapefile_dataframe(df: pl.DataFrame, ax: plt.Axes | None = None, plot_
     ylim = [float("inf"), float("-inf")]
 
     def get_data(data: list[tuple[float, float]], index: int) -> list[float]:
+        """Extract the *index*-th coordinate from each point in *data*."""
         return [x[index] for x in data]
 
     for shape in df["shape"]:

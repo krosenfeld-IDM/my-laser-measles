@@ -56,12 +56,14 @@ def component(cls: type[T] | None = None, **default_params):  # noqa: UP047
     """
 
     def decorator(component_cls: type[T]) -> type[T]:
+        """Apply the ``create`` factory to *component_cls*."""
         # Store the default parameters
         component_cls._default_params = default_params  # type: ignore
 
         # Create a factory function for creating instances
         @wraps(component_cls)
         def create(model: Any, **kwargs) -> T:
+            """Instantiate the component, merging default and caller-supplied params."""
             # Merge default parameters with provided parameters
             params = {**default_params, **kwargs}
             return component_cls(model, **params)

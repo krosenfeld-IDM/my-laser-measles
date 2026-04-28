@@ -195,9 +195,16 @@ class WPPVitalDynamicsProcess(BasePhase):
             model.patches.states.S[patch_id] += births
 
     def calculate_wpp_total_pop(self, year: int) -> int:
+        """Return the total WPP population for the given calendar year."""
         return int(np.sum(self.wpp.get_population_pyramid(year)))
 
     def calculate_capacity(self, model: ABMModel, buffer: float = 0.05) -> int:
+        """Estimate the agent-array capacity needed for the full simulation.
+
+        Args:
+            model: The ABM model instance.
+            buffer: Fractional safety margin above the projected population.
+        """
         sim_end_date = timedelta(days=model.params.num_ticks * model.params.time_step_days) + model.current_date
         return int(
             model.scenario["pop"].sum()

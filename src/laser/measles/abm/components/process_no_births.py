@@ -25,10 +25,12 @@ class NoBirthsParams(BaseVitalDynamicsParams):
 
     @property
     def crude_birth_rate(self) -> float:
+        """Birth rate fixed at zero (no-birth scenario)."""
         return 0.0
 
     @property
     def crude_death_rate(self) -> float:
+        """Death rate fixed at zero (no-birth scenario)."""
         return 0.0
 
 
