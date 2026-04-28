@@ -62,7 +62,9 @@ nav:
     - How to create a custom component: components/custom-component.md
     - Worked examples: components/worked-examples.md
     - Troubleshooting: components/troubleshooting.md
-  - Snapshotting: snapshotting.md
+  - Snapshotting:
+    - snapshotting/index.md
+    - How to snapshot and resume: snapshotting/snapshot-resume.md
   - API reference: reference/
   - Contributing: contributing.md
   - Code of conduct: code-of-conduct.md
