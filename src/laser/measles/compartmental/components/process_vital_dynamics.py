@@ -49,4 +49,5 @@ class VitalDynamicsProcess(BaseVitalDynamicsProcess):
         model.patches.add_scalar_property("deaths", dtype=np.uint32)
 
     def calculate_capacity(self, model) -> int:
+        """Raise because compartmental models use fixed-size patch arrays."""
         raise RuntimeError("No capacity for this model")

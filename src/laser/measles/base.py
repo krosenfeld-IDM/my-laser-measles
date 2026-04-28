@@ -61,9 +61,14 @@ class ParamsProtocol(Protocol):
     show_progress: bool
 
     @property
-    def time_step_days(self) -> int: ...
+    def time_step_days(self) -> int:
+        """Number of calendar days represented by one simulation tick."""
+        ...
+
     @property
-    def states(self) -> list[str]: ...
+    def states(self) -> list[str]:
+        """Ordered list of compartment state names (e.g. ``["S", "E", "I", "R"]``)."""
+        ...
 
 
 class BaseModelParams(BaseModel):

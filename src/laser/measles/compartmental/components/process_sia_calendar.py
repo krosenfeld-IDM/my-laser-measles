@@ -190,6 +190,7 @@ class SIACalendarProcess(BasePhase):
                         )
 
     def initialize(self, model: CompartmentalModel) -> None:
+        """No-op; SIA calendar state is set up during construction."""
         pass
 
     def get_sia_schedule(self) -> pl.DataFrame:

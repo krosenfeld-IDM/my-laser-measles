@@ -30,6 +30,7 @@ class InfectionParams(BaseInfectionParams):
 
     @property
     def beta_per_tick(self) -> float:
+        """Transmission rate scaled from daily ``beta`` to the biweekly tick."""
         return (self.beta * 365) / 26
 
 
