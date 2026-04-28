@@ -8,7 +8,7 @@ from laser.measles.utils import cast_type
 
 
 class ConstantPopParams(BaseConstantPopParams):
-    pass
+    """Parameters for constant-population vital dynamics (inherits all fields from base)."""
 
 
 class ConstantPopProcess(BaseConstantPopProcess):

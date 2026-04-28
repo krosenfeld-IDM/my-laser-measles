@@ -6,7 +6,7 @@ from laser.measles.base import BasePhase
 
 
 class BasePopulationTrackerParams(BaseModel):
-    pass
+    """Parameters for the population tracker (currently empty — reserved for future options)."""
 
 
 class BasePopulationTracker(BasePhase):

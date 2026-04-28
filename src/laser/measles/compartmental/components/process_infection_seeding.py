@@ -4,7 +4,7 @@ from laser.measles.components.base_infection_seeding import BaseInfectionSeeding
 
 
 class InfectionSeedingParams(BaseInfectionSeedingParams):
-    pass
+    """Parameters for infection seeding (inherits all fields from base)."""
 
 
 class InfectionSeedingProcess(BaseInfectionSeedingProcess):

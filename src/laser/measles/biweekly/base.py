@@ -10,7 +10,8 @@ from laser.measles.base import BasePatchLaserFrame
 from laser.measles.base import BaseScenario
 
 
-class PatchLaserFrame(BasePatchLaserFrame): ...
+class PatchLaserFrame(BasePatchLaserFrame):
+    """Patch-level LaserFrame for the biweekly model."""
 
 
 class BaseScenarioSchema(pt.Model):
@@ -26,6 +27,16 @@ class BaseScenarioSchema(pt.Model):
 
 
 class BaseBiweeklyScenario(BaseScenario):
+    """Scenario wrapper for the biweekly model.
+
+    Validates that the input DataFrame conforms to the
+    `BaseScenarioSchema` (columns ``id``, ``pop``, ``lat``, ``lon``,
+    ``mcv1``) and makes the data available to model components.
+
+    Args:
+        df: Polars DataFrame with patch-level data.
+    """
+
     def __init__(self, df: pl.DataFrame):
         super().__init__(df)
         BaseScenarioSchema.validate(df, allow_superfluous_columns=True)

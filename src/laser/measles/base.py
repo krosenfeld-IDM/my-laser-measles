@@ -108,6 +108,7 @@ class BaseModelParams(BaseModel):
     @field_validator("start_time")
     @classmethod
     def validate_start_time(cls, v: str) -> str:
+        """Accept ``YYYY-MM`` or ``YYYY-MM-DD`` and normalise to ``YYYY-MM``."""
         # Accept "YYYY-MM" (canonical) or "YYYY-MM-DD" (strip the day).
         try:
             datetime.strptime(v, "%Y-%m")  # noqa DTZ007
@@ -123,12 +124,12 @@ class BaseModelParams(BaseModel):
 
     @property
     def time_step_days(self) -> int:
-        """Time step in days. Must be implemented by subclasses."""
+        """Duration of one tick in days.  Subclasses must override."""
         raise NotImplementedError("Subclasses must implement time_step_days")
 
     @property
     def states(self) -> list[str]:
-        """List of model states. Must be implemented by subclasses."""
+        """Ordered list of compartment names (e.g. ``["S", "E", "I", "R"]``).  Subclasses must override."""
         raise NotImplementedError("Subclasses must implement states")
 
 

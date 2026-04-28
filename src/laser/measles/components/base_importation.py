@@ -20,6 +20,8 @@ class BaseImportationParams(BaseModel):
     target_patches: list | None = Field(default=None, description="Patches that receive importations (None = all patches)")
 
     class Config:
+        """Pydantic config allowing numpy array fields."""
+
         arbitrary_types_allowed = True
 
 

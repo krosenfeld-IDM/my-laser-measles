@@ -43,6 +43,17 @@ class BaseABMScenarioSchema(pt.Model):
 
 
 class BaseABMScenario(LaserMeaslesBaseScenario):
+    """Scenario wrapper for agent-based models.
+
+    Validates that the input DataFrame conforms to the
+    [`BaseABMScenarioSchema`][laser.measles.abm.base.BaseABMScenarioSchema]
+    (columns ``id``, ``pop``, ``lat``, ``lon``, ``mcv1``) and makes the
+    data available to model components during the *prepare scenario* stage.
+
+    Args:
+        df: Polars DataFrame with patch-level data.
+    """
+
     def __init__(self, df: pl.DataFrame):
         super().__init__(df)
         BaseABMScenarioSchema.validate(df, allow_superfluous_columns=True)

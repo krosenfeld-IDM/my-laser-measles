@@ -18,11 +18,26 @@ from laser.measles.utils import cast_type
 
 
 class WPPVitalDynamicsParams(BaseModel):
+    """Parameters for WPP-based vital dynamics (country code and reference year)."""
+
     country_code: str = Field(default="nga", description="Country code (ISO3)")
     year: int = Field(default=2000, description="Year to initialize the age distribution")
 
 
 class WPPVitalDynamicsProcess(BasePhase):
+    """Vital dynamics using UN World Population Prospects data for age-specific birth and death rates.
+
+    Initialises the age distribution of the population and enforces age
+    structure with age-based mortality throughout the simulation.  This
+    is an ABM-only component that belongs in the *per-timestep* stage
+    and should be listed **before** transmission components.
+
+    Args:
+        model: The ABM model instance.
+        verbose: Enable verbose logging.
+        params (WPPVitalDynamicsParams | None): Country and year settings.
+    """
+
     def __init__(self, model, verbose: bool = False, params: WPPVitalDynamicsParams | None = None) -> None:
         super().__init__(model, verbose)
         if params is None:
