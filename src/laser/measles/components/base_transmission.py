@@ -15,7 +15,16 @@ from ..base import BasePhase
 
 
 class BaseTransmissionParams(BaseModel):
-    """Common parameters for all transmission components."""
+    """Common parameters for all transmission components.
+
+    **Example:**
+
+        ```python
+        from laser.measles.abm.components.process_transmission import TransmissionParams
+
+        params = TransmissionParams(beta=0.3)
+        ```
+    """
 
     # Core transmission parameters
     beta: float = Field(default=0.1, description="Transmission rate parameter", gt=0.0)

@@ -18,7 +18,16 @@ from laser.measles.utils import cast_type
 
 
 class WPPVitalDynamicsParams(BaseModel):
-    """Parameters for WPP-based vital dynamics (country code and reference year)."""
+    """Parameters for WPP-based vital dynamics (country code and reference year).
+
+    **Example:**
+
+        ```python
+        from laser.measles.abm.components.process_wpp_vital_dynamics import WPPVitalDynamicsParams
+
+        params = WPPVitalDynamicsParams()
+        ```
+    """
 
     country_code: str = Field(default="nga", description="Country code (ISO3)")
     year: int = Field(default=2000, description="Year to initialize the age distribution")
@@ -36,6 +45,21 @@ class WPPVitalDynamicsProcess(BasePhase):
         model: The ABM model instance.
         verbose: Enable verbose logging.
         params (WPPVitalDynamicsParams | None): Country and year settings.
+    
+
+    **Example:**
+
+        ```python
+        from laser.measles.scenarios.synthetic import single_patch_scenario
+        from laser.measles.abm import ABMModel, ABMParams
+        from laser.measles.abm import components
+        from laser.measles import create_component
+
+        scenario = single_patch_scenario(population=50_000, mcv1_coverage=0.85)
+        params = ABMParams(num_ticks=365, seed=42, start_time="2000-01")
+        model = ABMModel(scenario, params)
+        model.add_component(create_component(components.WPPVitalDynamicsProcess, components.WPPVitalDynamicsParams()))
+        ```
     """
 
     def __init__(self, model, verbose: bool = False, params: WPPVitalDynamicsParams | None = None) -> None:

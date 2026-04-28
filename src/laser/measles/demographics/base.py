@@ -15,6 +15,18 @@ class DemographicsGeneratorProtocol(Protocol):
     rates for the *prepare scenario* stage of the researcher workflow.
     See [`RasterPatchGenerator`][laser.measles.demographics.raster_patch.RasterPatchGenerator]
     for the primary implementation.
+    
+
+    **Example:**
+
+        ```python
+        from laser.measles.demographics.raster_patch import RasterPatchGenerator, RasterPatchParams
+        from laser.measles.demographics.gadm import GADMShapefile
+
+        shapefile = GADMShapefile("NGA")
+        generator = RasterPatchGenerator(shapefile, RasterPatchParams(admin_level=2))
+        scenario = generator.generate_demographics()
+        ```
     """
 
     def generate_population(self) -> pl.DataFrame:
@@ -31,7 +43,17 @@ class DemographicsGeneratorProtocol(Protocol):
 
 
 class ShapefileProtocol(Protocol):
-    """Protocol for shapefile readers used by the demographics pipeline."""
+    """Protocol for shapefile readers used by the demographics pipeline.
+
+    **Example:**
+
+        ```python
+        from laser.measles.demographics.gadm import GADMShapefile
+
+        shapefile = GADMShapefile("NGA")  # Nigeria
+        df = shapefile.get_dataframe()
+        ```
+    """
 
     def add_dotname(self) -> None:
         """Add a ``DOTNAME`` field to the shapefile for hierarchical naming."""
@@ -50,6 +72,16 @@ class BaseShapefile(BaseModel):
 
     Args:
         shapefile: Path to a ``.shp`` file.
+    
+
+    **Example:**
+
+        ```python
+        from laser.measles.demographics.gadm import GADMShapefile
+
+        shapefile = GADMShapefile("NGA")
+        df = shapefile.get_dataframe()
+        ```
     """
 
     shapefile: Path

@@ -19,6 +19,14 @@ class PrettyComponentsList(list):
 
     This class maintains full list functionality while adding a formatted
     display similar to the LaserFrame wrapper style.
+    
+
+    **Example:**
+
+        ```python
+        # PrettyComponentsList wraps model.components for readable display
+        model.components  # prints a formatted table of all components
+        ```
     """
 
     def __str__(self) -> str:

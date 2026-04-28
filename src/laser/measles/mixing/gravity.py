@@ -21,6 +21,14 @@ class GravityParams(BaseModel):
         c (float): Distance decay exponent — larger values suppress
             long-distance travel.
         k (float): Average trip probability (scales the overall matrix).
+
+    **Example:**
+
+        ```python
+        from laser.measles.mixing.gravity import GravityParams
+
+        params = GravityParams(a=1.0, b=1.0, c=2.0, k=0.01)
+        ```
     """
 
     a: float = Field(default=1.0, description="Population source scale parameter", ge=1.0)
