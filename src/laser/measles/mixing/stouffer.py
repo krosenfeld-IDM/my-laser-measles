@@ -24,15 +24,19 @@ class StoufferParams(BaseModel):
 
 
 class StoufferMixing(BaseMixing):
-    """
-    Stouffer migration model where long distance travel is impacted by intervening opportunities.
+    """Stouffer intervening-opportunities migration model.
 
-    Formula:
-        .. math::
-            M_{i,j} = k p_i^a \\sum_j \\left(\\frac{p_j}{\\sum_{k \\in \\Omega(i,j)} p_k}\\right)^b
+    Long-distance travel is suppressed by the cumulative population of
+    patches between origin and destination (intervening opportunities):
+
+    $$M_{i,j} = k \\, p_i^{a} \\sum_j \\left(\\frac{p_j}{\\sum_{k \\in \\Omega(i,j)} p_k}\\right)^{b}$$
 
     Args:
-        include_home (bool): Whether to include home in the migration matrix
+        scenario (pl.DataFrame | None): Patch data.  ``None`` when the
+            model will set it automatically.
+        params (StoufferParams | None): Model parameters.  Uses
+            [`StoufferParams`][laser.measles.mixing.stouffer.StoufferParams]
+            defaults if ``None``.
     """
 
     def __init__(self, scenario: pl.DataFrame | None = None, params: StoufferParams | None = None):
@@ -41,6 +45,11 @@ class StoufferMixing(BaseMixing):
         super().__init__(scenario, params)
 
     def get_migration_matrix(self) -> np.ndarray:
+        """Compute the Stouffer migration matrix.
+
+        Returns:
+            Migration matrix of shape ``(N, N)``.
+        """
         if len(self.scenario) == 1:
             return np.array([[0.0]])
         distances = self.get_distances()

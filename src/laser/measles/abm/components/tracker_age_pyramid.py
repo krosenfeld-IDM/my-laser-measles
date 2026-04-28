@@ -15,6 +15,7 @@ from laser.measles.base import BasePhase
 
 
 class AgePyramidTrackerParams(BaseModel):
+    """Parameters for the age-pyramid tracker (recording frequency and age bins)."""
     frequency: str = Field(default="yearly", description="Frequency of the age pyramid tracker (yearly, monthly, daily)")
     age_bins: list[int] = Field(default=pyvd.constants.MORT_XVAL[::2], description="Age bins for the age pyramid (in days)")
 

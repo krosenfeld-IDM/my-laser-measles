@@ -10,6 +10,15 @@ from shapefile import Writer
 
 
 def check_field(path: str | Path, field_name: str) -> bool:
+    """Check whether a shapefile contains a named attribute field.
+
+    Args:
+        path: Path to the ``.shp`` file.
+        field_name: Field name to look for (e.g. ``"DOTNAME"``).
+
+    Returns:
+        ``True`` if the field exists in the shapefile's DBF schema.
+    """
     path = Path(path) if isinstance(path, str) else path
     with Reader(path) as sf:
         fields = [field[0] for field in sf.fields[1:]]
@@ -120,6 +129,18 @@ def get_shapefile_dataframe(shapefile_path: str | Path) -> pl.DataFrame:
 
 
 def plot_shapefile_dataframe(df: pl.DataFrame, ax: plt.Axes | None = None, plot_kwargs: dict | None = None) -> plt.Figure:
+    """Render shapefile polygons onto a matplotlib axes.
+
+    Args:
+        df: DataFrame returned by `get_shapefile_dataframe` containing
+            a ``shape`` column.
+        ax: Matplotlib axes.  A new figure is created if ``None``.
+        plot_kwargs: Additional keyword arguments forwarded to
+            `matplotlib.patches.Polygon`.
+
+    Returns:
+        The matplotlib `Figure` containing the rendered map.
+    """
     if ax is None:
         _fig, ax = plt.subplots()
     if plot_kwargs is None:

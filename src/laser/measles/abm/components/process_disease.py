@@ -125,6 +125,7 @@ else:
 
 
 class DiseaseParams(BaseModel):
+    """Parameters for ABM disease progression (infectious duration distribution)."""
     inf_mean: float = Field(default=8.0, description="Mean infectious period (days)")
     inf_sigma: float = Field(default=2.0, description="Shape of the infectious period (days)")
 

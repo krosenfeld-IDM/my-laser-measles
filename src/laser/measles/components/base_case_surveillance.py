@@ -131,7 +131,7 @@ class BaseCaseSurveillanceTracker(BasePhase):
         return pl.DataFrame(data)
 
     def initialize(self, model: BaseLaserModel) -> None:
-        pass
+        """No-op — surveillance tracking requires no additional setup."""
 
     def plot(self, fig: Figure | None = None):
         """Create a heatmap visualization of log(cases+1) over time.
