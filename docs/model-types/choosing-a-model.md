@@ -43,6 +43,10 @@ Use the **ABM**. Stochastic fadeout — where an epidemic dies out because the l
 
 Use the **biweekly model**. Set up your scenario data, run a few exploratory simulations to check that the dynamics are reasonable, then switch to a more detailed model if needed. The shared interface means your scenario data and component choices transfer directly.
 
+### "I have limited compute resources and need to model a large country"
+
+Start with the **biweekly model**. Its low computational cost means you can model a country with hundreds of administrative units on a standard laptop in seconds. If you need finer temporal resolution later, the **compartmental model** is the next step — it runs daily dynamics at population level without the memory overhead of the ABM. Reserve the ABM for situations where individual-level detail is essential, and consider [snapshotting](../snapshotting/index.md) to split long ABM runs into manageable segments.
+
 ## Switching between models
 
 Because all three models share the same scenario format and component system, switching is straightforward. The main changes are:
@@ -70,6 +74,8 @@ model = ABMModel(scenario, params)
 
 ## See also
 
-- [Model types](index.md) — detailed explanation of each model's properties and assumptions
-- [Worked examples](../components/worked-examples.md) — runnable scripts for all three models
-- [Tutorials](../tutorials/index.md) — hands-on walkthroughs
+- [Model types](index.md) — detailed explanation of each model's properties and trade-offs
+- [Worked examples](../components/worked-examples.md) — complete runnable scripts for all three models
+- [Configuring spatial mixing](configuring-spatial-mixing.md) — how to set up disease spread between patches
+- [Snapshotting](../snapshotting/index.md) — save and resume long simulations in segments
+- [Tutorials](../tutorials/index.md) — hands-on walkthroughs starting with the [Quick start](../tutorials/tut_quickstart_hello_world.ipynb)
