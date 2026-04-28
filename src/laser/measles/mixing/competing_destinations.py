@@ -20,6 +20,14 @@ class CompetingDestinationsParams(BaseModel):
         k (float): Average trip probability.
         delta (float): Destination-competition exponent — negative values
             penalise destinations with many nearby competitors.
+
+    **Example:**
+
+        ```python
+        from laser.measles.mixing.competing_destinations import CompetingDestinationsParams
+
+        params = CompetingDestinationsParams(a=1.0, b=1.0, c=1.5, k=0.01, delta=-0.5)
+        ```
     """
 
     a: float = Field(default=1.0, description="Population source scale parameter", ge=1.0)
@@ -46,6 +54,22 @@ class CompetingDestinationsMixing(BaseMixing):
         scenario (pl.DataFrame | None): Patch data.  ``None`` when the
             model will set it automatically.
         params (CompetingDestinationsParams | None): Model parameters.
+
+    **Example:**
+
+        ```python
+        from laser.measles.mixing.competing_destinations import (
+            CompetingDestinationsMixing, CompetingDestinationsParams,
+        )
+        from laser.measles.compartmental import components
+        from laser.measles import create_component
+
+        mixer = CompetingDestinationsMixing(
+            params=CompetingDestinationsParams(k=0.01, delta=-0.5),
+        )
+        infection_params = components.InfectionParams(beta=0.8, mixer=mixer)
+        model.add_component(create_component(components.InfectionProcess, infection_params))
+        ```
     """
 
     def __init__(self, scenario: pl.DataFrame | None = None, params: CompetingDestinationsParams | None = None):

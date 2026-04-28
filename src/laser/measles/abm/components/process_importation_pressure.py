@@ -172,6 +172,21 @@ class ImportationPressureProcess(BasePhase):
     - Importation rates are calculated per year
     - Importation is limited to the susceptible population
     - All state counts are ensured to be non-negative
+    
+
+    **Example:**
+
+        ```python
+        from laser.measles.scenarios.synthetic import single_patch_scenario
+        from laser.measles.abm import ABMModel, ABMParams
+        from laser.measles.abm import components
+        from laser.measles import create_component
+
+        scenario = single_patch_scenario(population=50_000, mcv1_coverage=0.85)
+        params = ABMParams(num_ticks=365, seed=42, start_time="2000-01")
+        model = ABMModel(scenario, params)
+        model.add_component(create_component(components.ImportationPressureProcess, components.ImportationPressureParams()))
+        ```
     """
 
     def __init__(self, model, verbose: bool = False, params: ImportationPressureParams | None = None) -> None:
