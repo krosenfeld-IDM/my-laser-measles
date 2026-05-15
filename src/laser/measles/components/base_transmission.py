@@ -9,22 +9,16 @@ from abc import abstractmethod
 
 import numpy as np
 from pydantic import BaseModel
+from pydantic import ConfigDict
 from pydantic import Field
 
 from ..base import BasePhase
 
 
 class BaseTransmissionParams(BaseModel):
-    """Common parameters for all transmission components.
+    """Common parameters for all transmission components."""
 
-    **Example:**
-
-        ```python
-        from laser.measles.abm.components.process_transmission import TransmissionParams
-
-        params = TransmissionParams(beta=0.3)
-        ```
-    """
+    model_config = ConfigDict(extra="forbid", arbitrary_types_allowed=True)  # arbitrary_types_allowed for numpy arrays
 
     # Core transmission parameters
     beta: float = Field(default=0.1, description="Transmission rate parameter", gt=0.0)
@@ -41,11 +35,6 @@ class BaseTransmissionParams(BaseModel):
 
     # Model-specific parameters that may be overridden
     random_seed: int | None = Field(default=None, description="Random seed for stochastic processes")
-
-    class Config:
-        """Pydantic config allowing numpy array fields."""
-
-        arbitrary_types_allowed = True  # Allow numpy arrays
 
 
 class BaseTransmission(BasePhase, ABC):
@@ -77,8 +66,14 @@ class BaseTransmission(BasePhase, ABC):
         ```
     """
 
-    def __init__(self, model, verbose: bool = False, params: BaseTransmissionParams | None = None):
-        super().__init__(model, verbose)
+    def __init__(self, model, params: BaseTransmissionParams | None = None):
+        """Initialize the transmission component.
+
+        Args:
+            model: The model instance this component belongs to
+            params: Component parameters (uses defaults if None)
+        """
+        super().__init__(model)
         self.params = params if params is not None else BaseTransmissionParams()
 
         # Set random seed if specified

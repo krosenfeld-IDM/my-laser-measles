@@ -1,6 +1,7 @@
 from abc import ABC
 
 from pydantic import BaseModel
+from pydantic import ConfigDict
 from pydantic import Field
 
 from laser.measles.base import BasePhase
@@ -17,6 +18,8 @@ class BaseInfectionParams(BaseModel):
         params = InfectionParams(beta=0.57, seasonality=0.2)
         ```
     """
+
+    model_config = ConfigDict(extra="forbid")
 
     beta: float = Field(
         default=1, description="Base transmission rate (infections per day)", ge=0.0

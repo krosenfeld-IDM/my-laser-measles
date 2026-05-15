@@ -2,6 +2,7 @@ from collections.abc import Sequence
 
 import numpy as np
 from pydantic import BaseModel
+from pydantic import ConfigDict
 from pydantic import Field
 from pydantic import field_validator
 
@@ -89,6 +90,8 @@ class ImportationPressureParams(BaseModel):
             )
     """
 
+    model_config = ConfigDict(extra="forbid")
+
     crude_importation_rate: float | list[float] | dict[str, float] = Field(
         default=1.0,
         description=(
@@ -157,8 +160,6 @@ class ImportationPressureProcess(BasePhase):
     ----------
     model : object
         The simulation model containing nodes, states, and parameters
-    verbose : bool, default=False
-        Whether to print verbose output during simulation
     params : Optional[ImportationPressureParams], default=None
         Component-specific parameters. If None, will use default parameters
 
@@ -184,8 +185,8 @@ class ImportationPressureProcess(BasePhase):
         ```
     """
 
-    def __init__(self, model, verbose: bool = False, params: ImportationPressureParams | None = None) -> None:
-        super().__init__(model, verbose)
+    def __init__(self, model, params: ImportationPressureParams | None = None) -> None:
+        super().__init__(model)
         self.params = params or ImportationPressureParams()
         self.patch_rates_per_year_per_1k: np.ndarray | None = None
 

@@ -6,6 +6,7 @@ from typing import Any
 
 import numpy as np
 from pydantic import BaseModel
+from pydantic import ConfigDict
 from pydantic import Field
 
 from laser.measles.abm.model import ABMModel
@@ -115,7 +116,7 @@ class TransmissionParams(BaseModel):
         ```
     """
 
-    model_config = {"arbitrary_types_allowed": True}
+    model_config = ConfigDict(extra="forbid", arbitrary_types_allowed=True)
 
     beta: float = Field(default=1.0, description="Base transmission rate", ge=0.0)
     seasonality: float = Field(default=1.0, description="Seasonality factor", ge=0.0, le=1.0)
@@ -155,27 +156,28 @@ class TransmissionProcess(BasePhase):
         ```
     """
 
-    def __init__(self, model, verbose: bool = False, params: TransmissionParams | None = None) -> None:
+    def __init__(self, model, params: TransmissionParams | None = None) -> None:
         """
         Initializes the transmission object.
 
         Args:
 
             model: The model object that contains the patches and parameters.
-            verbose (bool, optional): If True, enables verbose output. Defaults to False.
 
         Attributes:
 
             model: The model object passed during initialization.
 
-        The model's patches are extended with the following properties:
+        The model's patches are extended with the following scalar property:
 
-            - 'cases': A vector property with length equal to the number of ticks, dtype is uint32.
-            - 'forces': A scalar property with dtype float32.
-            - 'incidence': A vector property with length equal to the number of ticks, dtype is uint32.
+            - 'incidence' (uint32, per patch): number of *new* infections
+              during the most recent tick; overwritten each tick. For
+              cumulative incidence over a run, sum this each tick yourself,
+              or compute from per-tick decreases in ``S`` recorded by a
+              StateTracker.
         """
 
-        super().__init__(model, verbose)
+        super().__init__(model)
 
         self.params = params if params is not None else TransmissionParams()
 

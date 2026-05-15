@@ -9,6 +9,7 @@ from datetime import timedelta
 import numpy as np
 import polars as pl
 from pydantic import BaseModel
+from pydantic import ConfigDict
 from pydantic import Field
 
 from laser.measles.base import BasePhase
@@ -28,7 +29,7 @@ class SIACalendarParams(BaseModel):
         ```
     """
 
-    model_config = {"arbitrary_types_allowed": True}
+    model_config = ConfigDict(extra="forbid", arbitrary_types_allowed=True)
 
     sia_efficacy: float = Field(0.9, description="Fraction of susceptibles to vaccinate in SIA", ge=0.0, le=1.0)
     filter_fn: Callable[[str], bool] = Field(lambda x: True, description="Function to filter which nodes to include in aggregation")
@@ -52,8 +53,6 @@ class SIACalendarProcess(BasePhase):
     ----------
     model : object
         The simulation model containing nodes, states, and parameters
-    verbose : bool, default=False
-        Whether to print verbose output during simulation
     params : Optional[SIACalendarParams], default=None
         Component-specific parameters. If None, will use default parameters
 
@@ -81,8 +80,8 @@ class SIACalendarProcess(BasePhase):
         ```
     """
 
-    def __init__(self, model: CompartmentalModel, verbose: bool = False, params: SIACalendarParams | None = None) -> None:
-        super().__init__(model, verbose)
+    def __init__(self, model: CompartmentalModel, params: SIACalendarParams | None = None) -> None:
+        super().__init__(model)
         if params is None:
             raise ValueError("SIACalendarParams must be provided")
         self.params = params

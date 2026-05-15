@@ -4,6 +4,7 @@ Component defining the DiseaseProcess, which simulates the disease progression i
 
 import numpy as np
 from pydantic import BaseModel
+from pydantic import ConfigDict
 from pydantic import Field
 
 from laser.measles.abm.model import ABMModel
@@ -125,16 +126,7 @@ else:
 
 
 class DiseaseParams(BaseModel):
-    """Parameters for ABM disease progression (infectious duration distribution).
-
-    **Example:**
-
-        ```python
-        from laser.measles.abm.components.process_disease import DiseaseParams
-
-        params = DiseaseParams()
-        ```
-    """
+    model_config = ConfigDict(extra="forbid")
     inf_mean: float = Field(default=8.0, description="Mean infectious period (days)")
     inf_sigma: float = Field(default=2.0, description="Shape of the infectious period (days)")
 
@@ -153,25 +145,10 @@ class DiseaseProcess(BaseComponent):
     """
     This component provides disease progression (E->I->R)
     It is used to update the infectious timers and the exposed timers.
-    
-
-    **Example:**
-
-        ```python
-        from laser.measles.scenarios.synthetic import single_patch_scenario
-        from laser.measles.abm import ABMModel, ABMParams
-        from laser.measles.abm import components
-        from laser.measles import create_component
-
-        scenario = single_patch_scenario(population=50_000, mcv1_coverage=0.85)
-        params = ABMParams(num_ticks=365, seed=42, start_time="2000-01")
-        model = ABMModel(scenario, params)
-        model.add_component(create_component(components.DiseaseProcess, components.DiseaseParams()))
-        ```
     """
 
-    def __init__(self, model, verbose: bool = False, params: DiseaseParams | None = None):
-        super().__init__(model, verbose)
+    def __init__(self, model, params: DiseaseParams | None = None):
+        super().__init__(model)
         self.params = params if params is not None else DiseaseParams()
 
     def __call__(self, model, tick: int) -> None:

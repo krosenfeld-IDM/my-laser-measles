@@ -4,6 +4,7 @@ Component for initializing the population in each of the model states by rough e
 
 import numpy as np
 from pydantic import BaseModel
+from pydantic import ConfigDict
 from pydantic import Field
 
 from laser.measles.base import BaseLaserModel
@@ -23,6 +24,8 @@ class BaseInitializeEquilibriumStatesParams(BaseModel):
         params = InitializeEquilibriumStatesParams()
         ```
     """
+
+    model_config = ConfigDict(extra="forbid")
 
     R0: float = Field(default=8.0, description="Basic reproduction number setting the initialization", ge=0.0)
 
@@ -47,8 +50,8 @@ class BaseInitializeEquilibriumStatesProcess(BasePhase):
         ```
     """
 
-    def __init__(self, model: BaseLaserModel, verbose: bool = False, params: BaseInitializeEquilibriumStatesParams | None = None):
-        super().__init__(model, verbose)
+    def __init__(self, model: BaseLaserModel, params: BaseInitializeEquilibriumStatesParams | None = None):
+        super().__init__(model)
         self.params = params or BaseInitializeEquilibriumStatesParams()
 
     def _initialize(self, model: BaseLaserModel):

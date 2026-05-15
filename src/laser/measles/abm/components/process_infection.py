@@ -9,6 +9,8 @@ from pydantic import Field
 from laser.measles.abm.model import ABMModel
 from laser.measles.components import BaseInfectionParams
 from laser.measles.components import BaseInfectionProcess
+from laser.measles.mixing.gravity import GravityMixing
+from laser.measles.mixing.gravity import GravityParams
 
 from .process_disease import DiseaseParams
 from .process_disease import DiseaseProcess
@@ -59,15 +61,18 @@ class InfectionParams(BaseInfectionParams):
 
     @property
     def transmission_params(self) -> TransmissionParams:
-        """Extract transmission-specific parameters."""
+        """Extract transmission-specific parameters.
+
+        Wires user-facing ``distance_exponent`` and ``mixing_scale`` into the
+        default ``GravityMixing`` instance.
+        """
         return TransmissionParams(
             beta=self.beta,
             seasonality=self.seasonality,
             season_start=self.season_start,
             exp_mu=self.exp_mu,
             exp_sigma=self.exp_sigma,
-            distance_exponent=self.distance_exponent,
-            mixing_scale=self.mixing_scale,
+            mixer=GravityMixing(params=GravityParams(c=self.distance_exponent, k=self.mixing_scale)),
         )
 
     @property
@@ -101,22 +106,21 @@ class InfectionProcess(BaseInfectionProcess):
         ```
     """
 
-    def __init__(self, model: ABMModel, verbose: bool = False, params: InfectionParams | None = None) -> None:
+    def __init__(self, model: ABMModel, params: InfectionParams | None = None) -> None:
         """
         Initialize the combined infection process.
 
         Args:
             model: The model object that contains the patches and parameters.
-            verbose (bool, optional): If True, enables verbose output. Defaults to False.
             params: Combined parameters for both transmission and disease processes.
         """
-        super().__init__(model, verbose)
+        super().__init__(model)
 
         self.params = params if params is not None else InfectionParams()
 
         # Initialize sub-components
-        self.transmission = TransmissionProcess(model, verbose, self.params.transmission_params)
-        self.disease = DiseaseProcess(model, verbose, self.params.disease_params)
+        self.transmission = TransmissionProcess(model, self.params.transmission_params)
+        self.disease = DiseaseProcess(model, self.params.disease_params)
 
     def __call__(self, model, tick: int) -> None:
         """

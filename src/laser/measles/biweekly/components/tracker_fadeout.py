@@ -20,8 +20,8 @@ class FadeOutTracker(BaseFadeOutTracker):
         ```
     """
 
-    def __init__(self, model, verbose: bool = False) -> None:
-        super().__init__(model, verbose)
+    def __init__(self, model) -> None:
+        super().__init__(model)
 
 
 class FadeOutTrackerParams(BaseFadeOutTrackerParams):

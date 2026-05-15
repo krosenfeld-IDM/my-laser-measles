@@ -7,6 +7,7 @@ This component tracks the age distribution of the population.
 import numpy as np
 import pyvd
 from pydantic import BaseModel
+from pydantic import ConfigDict
 from pydantic import Field
 from pydantic import field_validator
 
@@ -15,16 +16,7 @@ from laser.measles.base import BasePhase
 
 
 class AgePyramidTrackerParams(BaseModel):
-    """Parameters for the age-pyramid tracker (recording frequency and age bins).
-
-    **Example:**
-
-        ```python
-        from laser.measles.abm.components.tracker_age_pyramid import AgePyramidTrackerParams
-
-        params = AgePyramidTrackerParams()
-        ```
-    """
+    model_config = ConfigDict(extra="forbid")
     frequency: str = Field(default="yearly", description="Frequency of the age pyramid tracker (yearly, monthly, daily)")
     age_bins: list[int] = Field(default=pyvd.constants.MORT_XVAL[::2], description="Age bins for the age pyramid (in days)")
 
@@ -44,25 +36,10 @@ class AgePyramidTrackerParams(BaseModel):
 
 
 class AgePyramidTracker(BasePhase):
-    """Track the age distribution of the population.
+    """Track the age distribution of the population."""
 
-    **Example:**
-
-        ```python
-        from laser.measles.scenarios.synthetic import single_patch_scenario
-        from laser.measles.abm import ABMModel, ABMParams
-        from laser.measles.abm import components
-        from laser.measles import create_component
-
-        scenario = single_patch_scenario(population=50_000, mcv1_coverage=0.85)
-        params = ABMParams(num_ticks=365, seed=42, start_time="2000-01")
-        model = ABMModel(scenario, params)
-        model.add_component(create_component(components.AgePyramidTracker, components.AgePyramidTrackerParams()))
-        ```
-    """
-
-    def __init__(self, model, verbose: bool = False, params: AgePyramidTrackerParams | None = None):
-        super().__init__(model, verbose)
+    def __init__(self, model, params: AgePyramidTrackerParams | None = None):
+        super().__init__(model)
         self.params = params or AgePyramidTrackerParams()
         self.age_pyramid = {}
         self.last_call = model.current_date

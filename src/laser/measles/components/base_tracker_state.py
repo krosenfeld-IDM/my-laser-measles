@@ -6,6 +6,7 @@ import numpy as np
 import polars as pl
 from matplotlib.figure import Figure
 from pydantic import BaseModel
+from pydantic import ConfigDict
 from pydantic import Field
 
 from laser.measles.base import BaseLaserModel
@@ -42,6 +43,8 @@ class BaseStateTrackerParams(BaseModel):
         ```
     """
 
+    model_config = ConfigDict(extra="forbid")
+
     filter_fn: Callable[[str], bool] = Field(default=lambda x: True, description="Function to filter which nodes to include in aggregation")
     aggregation_level: int = Field(
         default=-1,
@@ -68,7 +71,6 @@ class BaseStateTracker(BasePhase):
 
     Args:
         model: The simulation model containing nodes, states, and parameters.
-        verbose: Whether to print verbose output during simulation. Defaults to False.
         params: Component-specific parameters. If None, will use default parameters.
     
 
@@ -89,8 +91,8 @@ class BaseStateTracker(BasePhase):
         ```
     """
 
-    def __init__(self, model, verbose: bool = False, params: BaseStateTrackerParams | None = None) -> None:
-        super().__init__(model, verbose)
+    def __init__(self, model, params: BaseStateTrackerParams | None = None) -> None:
+        super().__init__(model)
         self.name = "StateTracker"
         self.params = params or BaseStateTrackerParams()
         self._validate_params()

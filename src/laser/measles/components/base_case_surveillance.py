@@ -9,6 +9,7 @@ import numpy as np
 import polars as pl
 from matplotlib.figure import Figure
 from pydantic import BaseModel
+from pydantic import ConfigDict
 from pydantic import Field
 
 from laser.measles.base import BaseLaserModel
@@ -35,6 +36,8 @@ class BaseCaseSurveillanceParams(BaseModel):
         ```
     """
 
+    model_config = ConfigDict(extra="forbid")
+
     detection_rate: float = Field(default=0.1, description="Probability of detecting an infected case", ge=0.0, le=1.0)
     filter_fn: Callable[[str], bool] = Field(default=lambda x: True, description="Function to filter which nodes to include in aggregation")
     aggregation_level: int = Field(default=-1, description="Number of levels to use for aggregation (e.g., 2 for country:state:lga)")
@@ -54,7 +57,6 @@ class BaseCaseSurveillanceTracker(BasePhase):
 
     Args:
         model: The simulation model containing nodes, states, and parameters.
-        verbose: Whether to print verbose output during simulation. Defaults to False.
         params: Component-specific parameters. If None, will use default parameters.
     
 
@@ -73,8 +75,8 @@ class BaseCaseSurveillanceTracker(BasePhase):
         ```
     """
 
-    def __init__(self, model, verbose: bool = False, params: BaseCaseSurveillanceParams | None = None) -> None:
-        super().__init__(model, verbose)
+    def __init__(self, model, params: BaseCaseSurveillanceParams | None = None) -> None:
+        super().__init__(model)
         self.params = params or BaseCaseSurveillanceParams()
         self._validate_params()
 

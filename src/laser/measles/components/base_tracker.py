@@ -5,6 +5,7 @@ from abc import abstractmethod
 from typing import Any
 
 from pydantic import BaseModel
+from pydantic import ConfigDict
 from pydantic import Field
 
 from ..base import BaseComponent
@@ -21,6 +22,8 @@ class BaseTrackerParams(BaseModel):
         params = StateTrackerParams(track_states=True, output_frequency=1)
         ```
     """
+
+    model_config = ConfigDict(extra="forbid")
 
     track_states: bool = Field(default=True, description="Whether to track disease states")
 
@@ -47,8 +50,8 @@ class BaseTracker(BaseComponent, ABC):
         ```
     """
 
-    def __init__(self, model, verbose: bool = False, params: BaseTrackerParams | None = None):
-        super().__init__(model, verbose)
+    def __init__(self, model, params: BaseTrackerParams | None = None):
+        super().__init__(model)
         self.params = params if params is not None else BaseTrackerParams()
         self.data = {}  # Storage for tracked data
 

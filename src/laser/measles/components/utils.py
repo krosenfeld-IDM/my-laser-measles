@@ -37,22 +37,32 @@ def component(cls: type[T] | None = None, **default_params):  # noqa: UP047
         The decorated class (with ``create`` attached), or a decorator
             function if ``cls`` is ``None``.
 
-    **Example:**
+    Examples
+    --------
+    Basic usage:
 
-        ```python
-        @component
-        class MyProcess(BaseComponent):
-            def __init__(self, model, verbose=False, beta=0.3):
-                super().__init__(model, verbose)
-                self.beta = beta
+    >>> @component
+    ... class MyComponent(BaseComponent):
+    ...     def __init__(self, model, param1=1, param2=2):
+    ...         super().__init__(model)
+    ...         self.param1 = param1
+    ...         self.param2 = param2
 
-        # With defaults baked in:
-        @component(beta=0.8)
-        class HighBetaProcess(BaseComponent): ...
+    With default parameters:
 
-        # Use the factory:
-        model.add_component(HighBetaProcess.create(model, beta=0.9))
-        ```
+    >>> @component(param1=10, param2=20)
+    ... class MyComponent(BaseComponent):
+    ...     def __init__(self, model, param1=1, param2=2):
+    ...         super().__init__(model)
+    ...         self.param1 = param1
+    ...         self.param2 = param2
+
+    Using the factory:
+
+    >>> # Create with default parameters
+    >>> MyComponent.create(model)
+    >>> # Create with custom parameters
+    >>> MyComponent.create(model, param1=100, param2=200)
     """
 
     def decorator(component_cls: type[T]) -> type[T]:
@@ -81,21 +91,25 @@ def component(cls: type[T] | None = None, **default_params):  # noqa: UP047
     return decorator
 
 
-def create_component(component_class: type[T], params: type[B] | None = None) -> Callable[[Any, Any], T]:  # noqa: UP047
-    """Wrap a component class and its parameters into a single callable.
+def create_component(component_class: type[T], params: type[B] | None = None) -> Callable[[Any], T]:  # noqa: UP047
+    """
+    Helper function to create a component instance with parameters.
 
-    Use this at *set parameters* time when a component requires a custom
-    Pydantic parameter object.  The returned factory is callable with the
-    same ``(model, verbose)`` signature that
-    [`BaseLaserModel.components`][laser.measles.base.BaseLaserModel.components]
-    expects, so it can be placed directly in the component list.
+    This function creates a callable object that will instantiate the component
+    with the given parameters when called by the model.
 
-    Args:
-        component_class: The component class to instantiate.
-        params: A Pydantic parameter object (or ``None`` for defaults).
+    Parameters
+    ----------
+    component_class : Type[BaseComponent]
+        The component class to instantiate
+    params : BaseModel, optional
+        Parameter object to pass to the component constructor as ``params=...``.
 
-    Returns:
-        A callable that creates the component when invoked by the model.
+    Returns
+    -------
+    Callable[[Any], BaseComponent]
+        A single-argument factory: when called by the model with the model
+        instance, it returns ``component_class(model, params=params)``.
 
     **Example:**
 
@@ -130,8 +144,8 @@ def create_component(component_class: type[T], params: type[B] | None = None) ->
             else:
                 self.params = None
 
-        def __call__(self, model: Any, verbose: bool = False) -> T:
-            return self.component_class(model, params=self.params, verbose=verbose)
+        def __call__(self, model: Any) -> T:
+            return self.component_class(model, params=self.params)
 
         def __str__(self) -> str:
             return f"<{self.component_class.__name__} factory>"
